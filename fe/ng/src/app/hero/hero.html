@@ -8,15 +8,14 @@
   <img
     class="hero__logo-image"
     [class.hero__logo-image--hidden]="intro.isStatic()"
-    src="logo-intro.gif"
-    alt="ViterbA"
+    src="logo-intro.webp"    alt="ViterbA"
     (load)="onLogoLoad()"
     (error)="intro.skip()"
   />
   <img
     class="hero__logo-image hero__logo-image--static"
     [class.hero__logo-image--hidden]="!intro.isStatic()"
-    src="logo-final.png"
+    src="logo-final.webp"
     alt="ViterbA"
   />
 </div>
