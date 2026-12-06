@@ -1,0 +1,42 @@
+/* Sfondo pagina: bianco in partenza, nero a intro avviata */
+.app {
+  min-height: 100dvh;
+  background-color: var(--color-bg-light);
+  transition-property: background-color;
+  transition-timing-function: linear;
+}
+
+.app--dark {
+  background-color: var(--color-bg-dark);
+}
+
+/* Desktop: due colonne affiancate a tutta altezza */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+
+/* Mobile: colonne impilate, hero a schermo intero e carosello sotto */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .layout__hero {
+    min-height: 100dvh;
+  }
+
+    /* Navbar e carosello: nascosti durante l'intro, compaiono a logo arrivato */
+    .app__navbar,
+    .layout__media {
+    transition-property: opacity, visibility;
+    transition-duration: var(--content-reveal-duration);
+    }
+
+    .app--intro-active .app__navbar,
+    .app--intro-active .layout__media {
+    opacity: 0;
+    visibility: hidden;
+    }
+}

@@ -1,0 +1,22 @@
+<div
+  #logo
+  class="hero__logo"
+  [class.hero__logo--pending]="intro.phase() === 'idle'"
+  [class.hero__logo--centered]="intro.isLogoCentered()"
+  [style.transition-duration.ms]="config.logoMoveDurationMs"
+>
+  <img
+    class="hero__logo-image"
+    [class.hero__logo-image--hidden]="intro.isStatic()"
+    src="logo-intro.gif"
+    alt="ViterbA"
+    (load)="onLogoLoad()"
+    (error)="intro.skip()"
+  />
+  <img
+    class="hero__logo-image hero__logo-image--static"
+    [class.hero__logo-image--hidden]="!intro.isStatic()"
+    src="logo-final.png"
+    alt="ViterbA"
+  />
+</div>

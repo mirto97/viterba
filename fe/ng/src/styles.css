@@ -1,0 +1,21 @@
+:root {
+  --color-bg-light: #fff;
+  --color-bg-dark: #000;
+}
+
+/* Reset globale */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+/* Blocca lo scroll finché l'intro è attiva */
+html:has(.app--intro-active) {
+  overflow: hidden;
+}

@@ -1,0 +1,48 @@
+:host {
+  /* Valori provvisori, da tarare con navbar e contenuti */
+  --hero-padding-top: 4rem;
+  --logo-width: 378px;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--hero-padding-top) 1.5rem 0;
+}
+
+.hero__logo {
+  position: relative;
+  width: var(--logo-width);
+  max-width: 100%;
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+
+/* In attesa della misura: logo invisibile */
+.hero__logo--pending {
+  opacity: 0;
+}
+
+/* Logo centrato nel viewport; senza transizione per non animare il posizionamento iniziale */
+.hero__logo--centered {
+  transform: translate(var(--logo-shift-x, 0px), var(--logo-shift-y, 0px));
+  transition: none;
+}
+
+.hero__logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Immagine statica sovrapposta alla GIF, stesso riquadro */
+.hero__logo-image--static {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.hero__logo-image--hidden {
+  visibility: hidden;
+}

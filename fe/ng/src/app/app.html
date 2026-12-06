@@ -1,0 +1,14 @@
+<div
+  class="app"
+  [class.app--dark]="intro.isDark()"
+  [class.app--intro-active]="intro.isActive()"
+  [style.transition-duration.ms]="backgroundTransitionMs"
+  [style.--content-reveal-duration]="contentRevealDuration"
+>
+  <app-navbar class="app__navbar" />
+
+  <main class="layout">
+    <app-hero class="layout__hero" />
+    <app-media-carousel class="layout__media" />
+  </main>
+</div>
