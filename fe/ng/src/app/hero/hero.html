@@ -8,14 +8,33 @@
   <img
     class="hero__logo-image"
     [class.hero__logo-image--hidden]="intro.isStatic()"
-    src="logo-intro.webp"    alt="ViterbA"
+    src="logo-intro.gif"
+    alt="ViterbA"
     (load)="onLogoLoad()"
     (error)="intro.skip()"
   />
   <img
     class="hero__logo-image hero__logo-image--static"
     [class.hero__logo-image--hidden]="!intro.isStatic()"
-    src="logo-final.webp"
+    src="logo-final.png"
     alt="ViterbA"
   />
+</div>
+
+<div
+  class="hero__content"
+  [class.hero__content--hidden]="intro.isActive()"
+  [style.transition-duration.ms]="config.contentRevealDurationMs"
+>
+  <p class="hero__tagline">la prima e unica mappa musicale della Tuscia, segui il progetto:</p>
+
+  <ul class="hero__links">
+    @for (link of links; track link.label) {
+      <li>
+        <a class="hero__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+          {{ link.label }}
+        </a>
+      </li>
+    }
+  </ul>
 </div>

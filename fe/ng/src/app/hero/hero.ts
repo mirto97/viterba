@@ -1,6 +1,7 @@
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { IntroSequence } from '../core/intro-sequence';
 import { INTRO_CONFIG } from '../core/intro.config';
+import { HERO_LINKS } from './hero-links';
 
 @Component({
   selector: 'app-hero',
@@ -10,6 +11,7 @@ import { INTRO_CONFIG } from '../core/intro.config';
 export class Hero {
   protected readonly intro = inject(IntroSequence);
   protected readonly config = INTRO_CONFIG;
+  protected readonly links = HERO_LINKS;
 
   private readonly logo = viewChild.required<ElementRef<HTMLElement>>('logo');
 

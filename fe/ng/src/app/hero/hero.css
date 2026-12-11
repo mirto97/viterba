@@ -1,6 +1,10 @@
 :host {
   /* Valori provvisori, da tarare con navbar e contenuti */
   --hero-padding-top: 4rem;
+  --hero-content-gap: 2rem;
+  --hero-text-color: #fff;
+  --hero-button-bg: #fff;
+  --hero-button-color: #000;
   --logo-width: 378px;
 
   position: relative;
@@ -45,4 +49,54 @@
 
 .hero__logo-image--hidden {
   visibility: hidden;
+}
+
+/* Contenuti sotto il logo: nascosti durante l'intro, compaiono a logo arrivato */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: var(--hero-content-gap);
+  text-align: center;
+  transition-property: opacity, visibility;
+}
+
+.hero__content--hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero__tagline {
+  max-width: 28ch;
+  margin: 0;
+  color: var(--hero-text-color);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__link {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--hero-button-bg);
+  color: var(--hero-button-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero__link:hover,
+.hero__link:focus-visible {
+  opacity: 0.85;
 }
