@@ -1,0 +1,77 @@
+@if (items.length > 0) {
+  <section class="carousel" aria-roledescription="carousel" aria-label="Galleria ViterbA">
+    <div
+      class="carousel__viewport"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerCancel()"
+    >
+      @for (item of items; track $index; let i = $index) {
+        <div
+          class="carousel__slide"
+          [class.carousel__slide--animated]="isAnimated(i)"
+          [class.carousel__slide--hidden]="isHidden(i)"
+          [style.transform]="slideTransform(i)"
+          [style.transition-duration.ms]="transitionMs"
+          [attr.aria-hidden]="i !== currentIndex()"
+          (click)="onSlideClick(i)"
+        >
+          @switch (item.type) {
+            @case ('image') {
+              <img class="carousel__media" [src]="item.src" [alt]="item.alt" draggable="false" />
+            }
+            @case ('video') {
+              <video
+                #video
+                class="carousel__media"
+                [src]="item.src"
+                [attr.data-index]="i"
+                [attr.aria-label]="item.alt"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    @if (items.length > 1) {
+      <button
+        type="button"
+        class="carousel__arrow carousel__arrow--previous"
+        aria-label="Slide precedente"
+        (click)="showPrevious()"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button
+        type="button"
+        class="carousel__arrow carousel__arrow--next"
+        aria-label="Slide successiva"
+        (click)="showNext()"
+      >
+        <span aria-hidden="true">›</span>
+      </button>
+
+      <div class="carousel__dots">
+        @for (item of items; track $index; let i = $index) {
+          <button
+            type="button"
+            class="carousel__dot"
+            [class.carousel__dot--active]="i === currentIndex()"
+            [attr.aria-label]="'Vai alla slide ' + (i + 1)"
+            [attr.aria-current]="i === currentIndex()"
+            (click)="goTo(i)"
+          ></button>
+        }
+      </div>
+    }
+  </section>
+}
+
+@if (lightboxItem(); as item) {
+  <app-media-lightbox [item]="item" (closed)="closeLightbox()" />
+}

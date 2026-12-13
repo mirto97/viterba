@@ -3,6 +3,7 @@
   --hero-padding-top: 4rem;
   --hero-content-gap: 2rem;
   --hero-text-color: #fff;
+  --hero-prompt-color: #000;
   --hero-button-bg: #fff;
   --hero-button-color: #000;
   --logo-width: 378px;
@@ -40,8 +41,8 @@
   height: auto;
 }
 
-/* Immagine statica sovrapposta alla GIF, stesso riquadro */
-.hero__logo-image--static {
+/* GIF e immagine finale sovrapposte al primo frame, stesso riquadro */
+.hero__logo-image--overlay {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -49,6 +50,24 @@
 
 .hero__logo-image--hidden {
   visibility: hidden;
+}
+
+/* Invito sotto il logo, visibile solo durante l'attesa */
+.hero__prompt {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  margin: 1rem 0 0;
+  color: var(--hero-prompt-color);
+  text-align: center;
+  transform: translateX(-50%);
+  transition-property: opacity;
+}
+
+.hero__prompt--hidden {
+  opacity: 0;
 }
 
 /* Contenuti sotto il logo: nascosti durante l'intro, compaiono a logo arrivato */

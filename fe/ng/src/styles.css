@@ -1,6 +1,15 @@
 :root {
   --color-bg-light: #fff;
   --color-bg-dark: #000;
+  /* Larghezza della colonna hero, condivisa con la navbar */
+  --hero-column-width: 50%;
+}
+
+/* Mobile: l'hero occupa tutta la larghezza */
+@media (max-width: 768px) {
+  :root {
+    --hero-column-width: 100%;
+  }
 }
 
 /* Reset globale */
@@ -15,7 +24,8 @@ body {
   margin: 0;
 }
 
-/* Blocca lo scroll finché l'intro è attiva */
-html:has(.app--intro-active) {
+/* Blocca lo scroll finché l'intro o l'overlay del carosello sono attivi */
+html:has(.app--intro-active),
+html:has(.lightbox) {
   overflow: hidden;
 }

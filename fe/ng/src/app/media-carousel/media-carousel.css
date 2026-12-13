@@ -1,3 +1,104 @@
 :host {
+  /* Valori provvisori, da tarare */
+  --carousel-min-height: 100dvh;
+  --carousel-control-color: #fff;
+  --carousel-control-bg: rgb(0 0 0 / 0.4);
+
   display: block;
+}
+
+.carousel {
+  position: relative;
+  height: 100%;
+  min-height: var(--carousel-min-height);
+  overflow: hidden;
+}
+
+/* pan-y: lo scroll verticale resta al browser, lo swipe orizzontale lo gestiamo noi */
+.carousel__viewport {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+.carousel__slide {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  transition-property: none;
+  transition-timing-function: ease-in-out;
+}
+
+.carousel__slide--animated {
+  transition-property: transform;
+}
+
+.carousel__slide--hidden {
+  visibility: hidden;
+}
+
+.carousel__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Frecce: solo desktop, su mobile si usa lo swipe */
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--carousel-control-bg);
+  color: var(--carousel-control-color);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.carousel__arrow--previous {
+  left: 1rem;
+}
+
+.carousel__arrow--next {
+  right: 1rem;
+}
+
+@media (min-width: 769px) {
+  .carousel__arrow {
+    display: grid;
+  }
+}
+
+.carousel__dots {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+}
+
+.carousel__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.4);
+  cursor: pointer;
+}
+
+.carousel__dot--active {
+  background-color: var(--carousel-control-color);
 }

@@ -1,1 +1,22 @@
-<nav class="navbar"></nav>
+<nav [class.navbar--ready]="!intro.isActive()" class="navbar" [class.navbar--open]="isOpen()" aria-label="Menu principale">
+  <button
+    type="button"
+    class="navbar__toggle"
+    aria-controls="navbar-panel"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-label]="isOpen() ? 'Chiudi menu' : 'Apri menu'"
+    (click)="toggle()"
+  >
+    <img class="navbar__logo" [src]="logoSrc" alt="" />
+  </button>
+
+  <div id="navbar-panel" class="navbar__panel">
+    <ul class="navbar__links">
+      @for (link of links; track link.label) {
+        <li>
+          <a class="navbar__link" [href]="link.url">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>
