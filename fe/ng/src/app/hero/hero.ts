@@ -2,11 +2,13 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { IntroSequence } from '../core/intro-sequence';
 import { INTRO_ASSETS, INTRO_CONFIG } from '../core/intro.config';
 import { HERO_LINKS } from './hero-links';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hero',
   templateUrl: './hero.html',
   styleUrl: './hero.css',
+  imports: [RouterLink],
   host: {
     '(document:click)': 'onUserAction()',
     '(document:keydown.enter)': 'onUserAction()',

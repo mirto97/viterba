@@ -1,0 +1,34 @@
+:host {
+  display: block;
+}
+
+/* Desktop: due colonne affiancate a tutta altezza */
+.layout {
+  display: grid;
+  grid-template-columns: var(--hero-column-width) 1fr;
+  min-height: 100dvh;
+}
+
+/* Mobile: colonne impilate, hero a schermo intero e carosello sotto */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .layout__hero {
+    min-height: 100dvh;
+  }
+}
+
+/* Carosello: nascosto di default, rivelato a intro finita */
+.layout__media {
+  opacity: 0;
+  visibility: hidden;
+  transition-property: opacity, visibility;
+  transition-duration: var(--content-reveal-duration);
+}
+
+.layout--revealed .layout__media {
+  opacity: 1;
+  visibility: visible;
+}

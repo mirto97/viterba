@@ -24,11 +24,6 @@
   transition-timing-function: ease-in-out;
 }
 
-/* In attesa della misura: logo invisibile */
-.hero__logo--pending {
-  opacity: 0;
-}
-
 /* Logo centrato nel viewport; senza transizione per non animare il posizionamento iniziale */
 .hero__logo--centered {
   transform: translate(var(--logo-shift-x, 0px), var(--logo-shift-y, 0px));
@@ -66,10 +61,6 @@
   transition-property: opacity;
 }
 
-.hero__prompt--hidden {
-  opacity: 0;
-}
-
 /* Contenuti sotto il logo: nascosti durante l'intro, compaiono a logo arrivato */
 .hero__content {
   display: flex;
@@ -79,11 +70,6 @@
   margin-top: var(--hero-content-gap);
   text-align: center;
   transition-property: opacity, visibility;
-}
-
-.hero__content--hidden {
-  opacity: 0;
-  visibility: hidden;
 }
 
 .hero__tagline {
@@ -118,4 +104,25 @@
 .hero__link:hover,
 .hero__link:focus-visible {
   opacity: 0.85;
+}
+
+/* Elementi nascosti di default, rivelati dalla fase dell'intro */
+.hero__logo,
+.hero__prompt,
+.hero__content {
+  opacity: 0;
+}
+
+.hero__content {
+  visibility: hidden;
+}
+
+.hero__logo--ready,
+.hero__prompt--visible,
+.hero__content--visible {
+  opacity: 1;
+}
+
+.hero__content--visible {
+  visibility: visible;
 }

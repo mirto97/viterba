@@ -1,13 +1,12 @@
 import { Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { IntroSequence } from './core/intro-sequence';
 import { INTRO_CONFIG } from './core/intro.config';
 import { Navbar } from './navbar/navbar';
-import { Hero } from './hero/hero';
-import { MediaCarousel } from './media-carousel/media-carousel';
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, Hero, MediaCarousel],
+  imports: [RouterOutlet, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
