@@ -1,0 +1,9 @@
+{
+  "name": "viterba",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./dist/ng/browser",
+    // Necessario per aprire /map direttamente
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,27 @@
+<div
+  class="song-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="song-overlay-title"
+  (click)="close()"
+>
+  <div class="song-overlay__panel" (click)="$event.stopPropagation()">
+    <button type="button" class="song-overlay__close" aria-label="Chiudi" (click)="close()">
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <h2 id="song-overlay-title">{{ zone().title }}</h2>
+
+    @if (zone().info; as info) {
+      <p>{{ info }}</p>
+    }
+
+    <div class="song-overlay__links">
+      @for (link of links(); track link.label) {
+        <a class="song-overlay__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+          {{ link.label }}
+        </a>
+      }
+    </div>
+  </div>
+</div>

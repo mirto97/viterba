@@ -1,0 +1,38 @@
+:host {
+  /* Colori provvisori */
+  --town-fill: #262626;
+  --town-stroke: #777;
+  --town-song-fill: #6fd44a;
+  --town-city-fill: #2e8b3a;
+
+  display: block;
+}
+
+.province-map {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 10rem);
+}
+
+.province-map__town {
+  fill: var(--town-fill);
+  stroke: var(--town-stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+.province-map__town--song {
+  fill: var(--town-song-fill);
+  cursor: pointer;
+}
+
+.province-map__town--city {
+  fill: var(--town-city-fill);
+  cursor: pointer;
+}
+
+.province-map__town[role='button']:hover,
+.province-map__town[role='button']:focus-visible {
+  outline: none;
+  stroke: #fff;
+  stroke-width: 2;
+}

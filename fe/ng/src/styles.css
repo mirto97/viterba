@@ -26,6 +26,7 @@ body {
 
 /* Blocca lo scroll finché l'intro o l'overlay del carosello sono attivi */
 html:has(.app--intro-active),
-html:has(.lightbox) {
+html:has(.lightbox),
+html:has(.song-overlay) {
   overflow: hidden;
 }
