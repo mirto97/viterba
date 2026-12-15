@@ -9,6 +9,11 @@ export const routes: Routes = [
     loadComponent: () => import('./song-map/song-map').then((m) => m.SongMap),
     canActivate: [skipIntroGuard],
   },
+  {
+    path: 'policy',
+    loadComponent: () => import('./policy/policy').then((m) => m.Policy),
+    canActivate: [skipIntroGuard],
+  },
   // Percorsi sconosciuti: ritorno alla home
   { path: '**', redirectTo: '' },
 ];

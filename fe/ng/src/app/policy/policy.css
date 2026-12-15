@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  color: #fff;
+}
+
+.policy {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 5rem 3.5rem;
+}
+
+.policy a {
+  color: inherit;
+}

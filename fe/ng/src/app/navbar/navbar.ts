@@ -1,10 +1,12 @@
 import { Component, ElementRef, inject, signal } from '@angular/core';
 import { NAV_LINKS } from './nav-links';
 import { IntroSequence } from '../core/intro-sequence';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.html',
+  imports: [RouterLink],
   styleUrl: './navbar.css',
   host: {
     '(document:click)': 'onDocumentClick($event)',

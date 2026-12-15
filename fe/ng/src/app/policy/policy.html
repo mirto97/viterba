@@ -1,0 +1,17 @@
+<app-back-link />
+
+<main class="policy">
+  <h1>Policy</h1>
+
+  @for (section of sections; track section.title) {
+    <section>
+      <h2>{{ section.title }}</h2>
+      @for (paragraph of section.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (section.link; as link) {
+        <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+      }
+    </section>
+  }
+</main>
