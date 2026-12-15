@@ -1,6 +1,8 @@
 {
   "name": "viterba",
   "compatibility_date": "2026-12-13",
+  // Dominio pubblico del sito
+  "routes": [{ "pattern": "viterba.it", "custom_domain": true }],
   "assets": {
     "directory": "./dist/ng/browser",
     // Necessario per aprire /map direttamente
