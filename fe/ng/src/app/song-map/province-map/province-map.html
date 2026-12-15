@@ -1,0 +1,24 @@
+<svg
+  class="province-map"
+  [attr.viewBox]="viewBox"
+  role="group"
+  aria-label="Mappa della provincia di Viterbo"
+>
+  @for (town of towns; track town.name) {
+    <path
+      class="province-map__town"
+      [class.province-map__town--song]="town.zone"
+      [class.province-map__town--city]="town.isCity"
+      [attr.d]="town.path"
+      [attr.role]="town.label ? 'button' : null"
+      [attr.tabindex]="town.label ? 0 : null"
+      [attr.aria-label]="town.label"
+      (click)="select(town)"
+      (keydown.enter)="select(town)"
+      (keydown.space)="select(town); $event.preventDefault()"
+      (pointermove)="showLabel($event, town.label)"
+      (pointerleave)="hideLabel()"
+    >
+    </path>
+  }
+</svg>

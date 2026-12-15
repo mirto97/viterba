@@ -1,0 +1,31 @@
+<div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="item().alt" (click)="close()">
+  <button
+    type="button"
+    class="lightbox__close"
+    aria-label="Chiudi"
+    (click)="close(); $event.stopPropagation()"
+  >
+    <span aria-hidden="true">×</span>
+  </button>
+
+  @switch (item().type) {
+    @case ('image') {
+      <img
+        class="lightbox__media"
+        [src]="item().src"
+        [alt]="item().alt"
+        (click)="$event.stopPropagation()"
+      />
+    }
+    @case ('video') {
+      <video
+        class="lightbox__media"
+        [src]="item().src"
+        controls
+        autoplay
+        playsinline
+        (click)="$event.stopPropagation()"
+      ></video>
+    }
+  }
+</div>

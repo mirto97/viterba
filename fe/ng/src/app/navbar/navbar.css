@@ -1,0 +1,118 @@
+:host {
+  /* Valori provvisori, da tarare */
+  --navbar-height: 4rem;
+  --navbar-logo-height: 3rem;
+  --navbar-bg: rgb(0 0 0 / 0.85);
+  --navbar-color: #fff;
+  --navbar-transition-duration: 300ms;
+  --navbar-logo-enter-delay: 1s;
+  --navbar-logo-enter-duration: 600ms;
+  --navbar-logo-pulse-interval: 15s;
+  --navbar-logo-pulse-scale: 1.18;
+  --navbar-logo-offset: 0.01rem;
+
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: var(--hero-column-width);
+  z-index: 100;
+  display: block;
+  height: var(--navbar-height);
+  /* I click passano attraverso, tranne su logo e barra aperta */
+  pointer-events: none;
+}
+
+.navbar {
+  position: relative;
+  height: 100%;
+}
+
+.navbar__toggle {
+  position: absolute;
+  top: 50%;
+  left: var(--navbar-logo-offset);
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition: scale var(--navbar-transition-duration);
+}
+
+.navbar__toggle:hover,
+.navbar__toggle:focus-visible {
+  scale: 1.1;
+}
+
+.navbar__logo {
+  display: block;
+  width: auto;
+  height: var(--navbar-logo-height);
+}
+
+.navbar__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 6rem;
+  background-color: var(--navbar-bg);
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition-property: transform, opacity, visibility;
+  transition-duration: var(--navbar-transition-duration);
+}
+
+/* inherit: la barra resta comunque nascosta se lo è l'host (intro) */
+.navbar--open .navbar__panel {
+  opacity: 1;
+  visibility: inherit;
+  transform: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  color: var(--navbar-color);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Ingresso da sinistra a intro finita */
+.navbar--ready .navbar__toggle {
+  animation: navbar-logo-enter var(--navbar-logo-enter-duration) ease-out
+    var(--navbar-logo-enter-delay) both;
+}
+
+/* Richiamo periodico: sull'immagine, per non interferire con l'hover del pulsante */
+.navbar--ready .navbar__logo {
+  animation: navbar-logo-pulse var(--navbar-logo-pulse-interval) ease-in-out
+    var(--navbar-logo-enter-delay) infinite;
+}
+
+@keyframes navbar-logo-enter {
+  from {
+    translate: calc(-100% - var(--navbar-logo-offset)) 0;  }
+}
+
+/* Lo zoom occupa l'ultimo 6% dell'intervallo (circa 0,9 s su 15 s) */
+@keyframes navbar-logo-pulse {
+  0%,
+  94%,
+  100% {
+    scale: 1;
+  }
+
+  97% {
+    scale: var(--navbar-logo-pulse-scale);
+  }
+}

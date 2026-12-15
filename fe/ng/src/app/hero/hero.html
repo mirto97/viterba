@@ -1,0 +1,64 @@
+<div
+  #logo
+  class="hero__logo"
+  [class.hero__logo--ready]="intro.phase() !== 'idle'"  
+  [class.hero__logo--centered]="intro.isLogoCentered()"
+  [style.transition-duration.ms]="config.logoMoveDurationMs"
+>
+  <img
+    class="hero__logo-image"
+    [class.hero__logo-image--hidden]="intro.isGifLoaded()"
+    [src]="assets.firstFrame"
+    alt="ViterbA"
+    (load)="onFirstFrameLoad()"
+    (error)="intro.skip()"
+  />
+
+  @if (intro.isGifRequested()) {
+    <img
+      class="hero__logo-image hero__logo-image--overlay"
+      [class.hero__logo-image--hidden]="intro.isStatic()"
+      [src]="assets.animation"
+      alt=""
+      aria-hidden="true"
+      (load)="onAnimationLoad()"
+      (error)="intro.skip()"
+    />
+  }
+
+  <img
+    class="hero__logo-image hero__logo-image--overlay"
+    [class.hero__logo-image--hidden]="!intro.isStatic()"
+    [src]="assets.finalFrame"
+    alt="ViterbA"
+  />
+
+  <p
+    class="hero__prompt"
+    [class.hero__prompt--visible]="intro.phase() === 'waiting'"    [style.transition-duration.ms]="config.contentRevealDurationMs"
+  >
+    Clicca ovunque per entrare in ViterbA
+  </p>
+</div>
+
+<div
+  class="hero__content"
+  [class.hero__content--visible]="!intro.isActive()"
+  [style.transition-duration.ms]="config.contentRevealDurationMs"
+>
+  <p class="hero__tagline">la prima e unica mappa musicale della Tuscia, segui il progetto:</p>
+
+  <ul class="hero__links">
+    @for (link of links; track link.label) {
+      <li>
+        @if (link.kind === 'internal') {
+          <a class="hero__link" [routerLink]="link.route">{{ link.label }}</a>
+        } @else {
+          <a class="hero__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+            {{ link.label }}
+          </a>
+        }
+      </li>
+    }
+  </ul>
+</div>

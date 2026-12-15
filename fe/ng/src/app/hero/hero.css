@@ -1,0 +1,128 @@
+:host {
+  /* Valori provvisori, da tarare con navbar e contenuti */
+  --hero-padding-top: 4rem;
+  --hero-content-gap: 2rem;
+  --hero-text-color: #fff;
+  --hero-prompt-color: #000;
+  --hero-button-bg: #fff;
+  --hero-button-color: #000;
+  --logo-width: 378px;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--hero-padding-top) 1.5rem 0;
+}
+
+.hero__logo {
+  position: relative;
+  width: var(--logo-width);
+  max-width: 100%;
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+
+/* Logo centrato nel viewport; senza transizione per non animare il posizionamento iniziale */
+.hero__logo--centered {
+  transform: translate(var(--logo-shift-x, 0px), var(--logo-shift-y, 0px));
+  transition: none;
+}
+
+.hero__logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* GIF e immagine finale sovrapposte al primo frame, stesso riquadro */
+.hero__logo-image--overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.hero__logo-image--hidden {
+  visibility: hidden;
+}
+
+/* Invito sotto il logo, visibile solo durante l'attesa */
+.hero__prompt {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  margin: 1rem 0 0;
+  color: var(--hero-prompt-color);
+  text-align: center;
+  transform: translateX(-50%);
+  transition-property: opacity;
+}
+
+/* Contenuti sotto il logo: nascosti durante l'intro, compaiono a logo arrivato */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: var(--hero-content-gap);
+  text-align: center;
+  transition-property: opacity, visibility;
+}
+
+.hero__tagline {
+  max-width: 28ch;
+  margin: 0;
+  color: var(--hero-text-color);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__link {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--hero-button-bg);
+  color: var(--hero-button-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero__link:hover,
+.hero__link:focus-visible {
+  opacity: 0.85;
+}
+
+/* Elementi nascosti di default, rivelati dalla fase dell'intro */
+.hero__logo,
+.hero__prompt,
+.hero__content {
+  opacity: 0;
+}
+
+.hero__content {
+  visibility: hidden;
+}
+
+.hero__logo--ready,
+.hero__prompt--visible,
+.hero__content--visible {
+  opacity: 1;
+}
+
+.hero__content--visible {
+  visibility: visible;
+}
