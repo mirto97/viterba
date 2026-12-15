@@ -1,23 +1,5 @@
 :host {
-  --back-button-top: 4.5rem;
-  --back-button-left: 0.25rem;
-}
-
-/* Ritorno alla home, sotto il logo del menu */
-.song-map__back {
-  position: fixed;
-  top: calc(var(--navbar-height) + 0.5rem);
-  left: var(--navbar-logo-offset);
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background-color: rgb(255 255 255 / 0.15);
-  color: #fff;
-  font-size: 1.5rem;
-  text-decoration: none;
-  top: var(--back-button-top);
-  left: var(--back-button-left);
+  display: block;
+  padding: 1rem;
+  color: inherit;
 }

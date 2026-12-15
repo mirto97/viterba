@@ -14,7 +14,11 @@
     <ul class="navbar__links">
       @for (link of links; track link.label) {
         <li>
-          <a class="navbar__link" [href]="link.url">{{ link.label }}</a>
+            @if (link.kind === 'internal') {
+                <a class="navbar__link" [routerLink]="link.route">{{ link.label }}</a>
+            } @else {
+                <a class="navbar__link" [href]="link.url">{{ link.label }}</a>
+            }
         </li>
       }
     </ul>

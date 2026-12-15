@@ -1,11 +1,7 @@
-/** Voce della navbar */
-export interface NavLink {
-  label: string;
-  url: string;
-}
+import { SiteLink } from '../core/site-link';
 
 /** Voci della navbar, nell'ordine di visualizzazione */
-export const NAV_LINKS: readonly NavLink[] = [
-  { label: 'Contatti', url: '#' },
-  { label: 'Policy', url: '#' },
+export const NAV_LINKS: readonly SiteLink[] = [
+  { kind: 'external', label: 'Contatti', url: '#' },
+  { kind: 'internal', label: 'Policy', route: '/policy' },
 ];

@@ -1,6 +1,4 @@
-<a class="song-map__back" routerLink="/" aria-label="Torna alla home">
-  <span aria-hidden="true">←</span>
-</a>
+<app-back-link />
 <app-province-map (hovered)="hover.set($event)" (zoneSelected)="selectedZone.set($event)" />
 
 @if (selectedZone(); as zone) {
