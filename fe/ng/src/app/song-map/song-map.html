@@ -1,5 +1,20 @@
-<app-back-link />
-<app-province-map (hovered)="hover.set($event)" (zoneSelected)="selectedZone.set($event)" />
+<app-back-link
+  [route]="isCity ? '/map' : '/'"
+  [label]="isCity ? 'Torna alla provincia' : 'Torna alla home'"
+/>
+
+@if (isCity) {
+  <app-city-map
+    (zoneSelected)="selectedZone.set($event)"
+    (hovered)="hover.set($event)"
+  />
+} @else {
+  <app-province-map
+    (zoneSelected)="selectedZone.set($event)"
+    (hovered)="hover.set($event)"
+    (citySelected)="openCity()"
+  />
+}
 
 @if (selectedZone(); as zone) {
   <app-song-overlay [zone]="zone" (closed)="selectedZone.set(null)" />

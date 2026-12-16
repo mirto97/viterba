@@ -1,0 +1,80 @@
+:host {
+  /* Valori grafici provvisori */
+  --road-color: #777;
+  --road-width: 1;
+  --wall-color: #ddd;
+  --wall-width: 2;
+  --point-color: #6fd44a;
+  --point-stroke-color: #fff;
+  --point-stroke-width: 1;
+
+  display: block;
+  position: fixed;
+  inset: 0;
+}
+
+/* Superficie cartografica a tutto schermo */
+.city-map__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.city-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Tracciati geografici */
+.city-map__road,
+.city-map__wall {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.city-map__road {
+  stroke: var(--road-color);
+  stroke-width: var(--road-width);
+}
+
+.city-map__wall {
+  stroke: var(--wall-color);
+  stroke-width: var(--wall-width);
+}
+
+/* Punti associati ai brani */
+.city-map__point {
+  fill: var(--point-color);
+  stroke: var(--point-stroke-color);
+  stroke-width: var(--point-stroke-width);
+  cursor: pointer;
+}
+
+.city-map__point:focus {
+  outline: none;
+}
+
+.city-map__point:hover,
+.city-map__point:focus-visible {
+  fill: #fff;
+}
+
+/* Attribuzione dei dati geografici */
+.city-map__attribution {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.city-map__attribution a {
+  color: inherit;
+}

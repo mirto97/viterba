@@ -10,7 +10,7 @@ export const POLICY_SECTIONS: readonly PolicySection[] = [
     title: 'Titolare del trattamento',
     paragraphs: [
       'Il titolare del trattamento è Andrea Mirto, contattabile all’indirizzo info@viterba.it',
-      'Ultimo aggiornamento: 15 dicembre 2026.',
+      'Ultimo aggiornamento: 16 dicembre 2026.',
     ],
     link: { label: 'Scrivi al titolare', url: 'mailto:info@viterba.it' },
   },
@@ -50,5 +50,15 @@ export const POLICY_SECTIONS: readonly PolicySection[] = [
       'Confini comunali: elaborazione grafica su dati ISTAT (confini al 1° gennaio 2026), ottenuti tramite il progetto openpolis/geojson-italy.',
     ],
     link: { label: 'Licenza CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/deed.it' },
+  },
+  {
+    title: 'Crediti della mappa cittadina',
+    paragraphs: [
+      'La mappa cittadina è un’elaborazione grafica di dati © OpenStreetMap contributors, distribuiti con licenza Open Database License (ODbL).',
+    ],
+    link: {
+      label: 'OpenStreetMap – Copyright e licenza',
+      url: 'https://www.openstreetmap.org/copyright',
+    },
   },
 ];
