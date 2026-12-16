@@ -1,0 +1,60 @@
+<div class="city-map__viewport">
+  <svg
+    class="city-map"
+    [attr.viewBox]="viewBox()"
+    role="group"
+    aria-label="Mappa della città di Viterbo"
+    (wheel)="onWheel($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerEnd($event)"
+    (pointercancel)="onPointerEnd($event)"
+    (lostpointercapture)="onPointerEnd($event)"
+    #mapSvg
+    (window:resize)="onViewportResize()"
+  >
+
+    <!-- Rete stradale -->
+    @for (road of roads; track $index) {
+      <path
+        class="city-map__road"
+        [attr.data-type]="road.type"
+        [attr.d]="road.path"
+      />
+    }
+
+    <!-- Mura cittadine -->
+    @for (wall of walls; track $index) {
+      <path class="city-map__wall" [attr.d]="wall" />
+    }
+
+    <!-- Punti associati ai brani -->
+    @for (point of points; track point.zone.id) {
+      <circle
+        class="city-map__point"
+        [attr.cx]="point.x"
+        [attr.cy]="point.y"
+        r="8"
+        role="button"
+        tabindex="0"
+        [attr.aria-label]="point.zone.title"
+        (click)="onPointClick($event, point.zone)"
+        (keydown.enter)="zoneSelected.emit(point.zone)"
+        (keydown.space)="zoneSelected.emit(point.zone); $event.preventDefault()"
+        (pointermove)="showLabel($event, point.zone.title)"
+        (pointerleave)="hideLabel()"
+      />
+    }
+  </svg>
+</div>
+
+<div class="city-map__attribution">
+  ©
+  <a
+    href="https://www.openstreetmap.org/copyright"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    OpenStreetMap contributors
+  </a>
+</div>
