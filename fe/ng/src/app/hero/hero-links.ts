@@ -1,9 +1,12 @@
-import { SiteLink } from "../core/site-link";
+import { SiteLink } from '../core/site-link';
 
-/** Collegamenti dell'hero, nell'ordine di visualizzazione */
-export const HERO_LINKS: readonly SiteLink[] = [
-  // TODO: dopo il deploy sostituire con la pagina interna delle piattaforme
+export type HeroLink = SiteLink & {
+  highlighted?: boolean;
+};
+
+/** Collegamenti dell'hero */
+export const HERO_LINKS: readonly HeroLink[] = [
   { kind: 'external', label: 'Ascolta', url: 'https://linktr.ee/purino' },
   { kind: 'external', label: 'Merch', url: '#' },
-  { kind: 'internal', label: 'Esplora la mappa', route: '/map' },
+  { kind: 'internal', label: 'Esplora la mappa', route: '/map', highlighted: true },
 ];
