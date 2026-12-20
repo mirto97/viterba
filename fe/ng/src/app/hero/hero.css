@@ -119,6 +119,12 @@
   opacity: 0.85;
 }
 
+/* Collegamenti temporaneamente disabilitati */
+.hero__link[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Elementi nascosti di default, rivelati dalla fase dell'intro */
 .hero__logo,
 .hero__prompt,
