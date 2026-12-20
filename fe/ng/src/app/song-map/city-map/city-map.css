@@ -1,9 +1,20 @@
 :host {
-  /* Valori grafici provvisori */
-  --road-color: #777;
-  --road-width: 1;
-  --wall-color: #ddd;
+  /* Palette della mappa cittadina */
+  --road-primary-color: #628c68;
+  --road-primary-width: 2;
+
+  --road-secondary-color: #41694b;
+  --road-secondary-width: 1.4;
+
+  --road-local-color: #294133;
+  --road-local-width: 0.8;
+
+  --road-pedestrian-color: #203329;
+  --road-pedestrian-width: 0.6;
+
+  --wall-color: #eee;
   --wall-width: 2;
+
   --point-color: #6fd44a;
   --point-stroke-color: #fff;
   --point-stroke-width: 1;
@@ -39,9 +50,32 @@
   stroke-linejoin: round;
 }
 
+/* Strade locali */
 .city-map__road {
-  stroke: var(--road-color);
-  stroke-width: var(--road-width);
+  stroke: var(--road-local-color);
+  stroke-width: var(--road-local-width);
+}
+
+/* Strade principali */
+.city-map__road[data-type='motorway'],
+.city-map__road[data-type='trunk'],
+.city-map__road[data-type='primary'] {
+  stroke: var(--road-primary-color);
+  stroke-width: var(--road-primary-width);
+}
+
+/* Strade secondarie */
+.city-map__road[data-type='secondary'],
+.city-map__road[data-type='tertiary'] {
+  stroke: var(--road-secondary-color);
+  stroke-width: var(--road-secondary-width);
+}
+
+/* Percorsi pedonali */
+.city-map__road[data-type='pedestrian'],
+.city-map__road[data-type='living_street'] {
+  stroke: var(--road-pedestrian-color);
+  stroke-width: var(--road-pedestrian-width);
 }
 
 .city-map__wall {

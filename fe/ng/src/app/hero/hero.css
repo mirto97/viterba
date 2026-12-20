@@ -7,6 +7,9 @@
   --hero-button-bg: #fff;
   --hero-button-color: #000;
   --logo-width: 378px;
+  --hero-button-accent: #6fd44a;
+  --hero-button-border: #000;
+  --hero-button-shadow: #fff;
 
   position: relative;
   z-index: 1;
@@ -88,22 +91,38 @@
   list-style: none;
 }
 
+/* Pulsanti in stile adesivo */
 .hero__link {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  border-radius: 999px;
+  border: 2px solid var(--hero-button-border);
+  border-radius: 3px 8px 3px 7px / 7px 3px 8px 3px;
   background-color: var(--hero-button-bg);
   color: var(--hero-button-color);
+  box-shadow: 3px 4px 0 var(--hero-button-shadow);
+  font-family: var(--font-button);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.05em;
   text-decoration: none;
   text-transform: uppercase;
+  transform: rotate(1deg);
+}
+
+/* Pulsante in evidenza */
+.hero__link--highlighted {
+  background-color: var(--hero-button-accent);
 }
 
 .hero__link:hover,
 .hero__link:focus-visible {
   opacity: 0.85;
+}
+
+/* Collegamenti temporaneamente disabilitati */
+.hero__link[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Elementi nascosti di default, rivelati dalla fase dell'intro */
@@ -125,4 +144,9 @@
 
 .hero__content--visible {
   visibility: visible;
+}
+
+.hero__prompt,
+.hero__tagline {
+  font-family: var(--font-text);
 }

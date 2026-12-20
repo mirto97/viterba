@@ -52,9 +52,9 @@
     @for (link of links; track link.label) {
       <li>
         @if (link.kind === 'internal') {
-          <a class="hero__link" [routerLink]="link.route">{{ link.label }}</a>
+          <a [class.hero__link--highlighted]="link.highlighted" class="hero__link" [routerLink]="link.route">{{ link.label }}</a>
         } @else {
-          <a class="hero__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+          <a [class.hero__link--highlighted]="link.highlighted" class="hero__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
             {{ link.label }}
           </a>
         }
