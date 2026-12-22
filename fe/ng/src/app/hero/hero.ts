@@ -1,7 +1,7 @@
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { IntroSequence } from '../core/intro-sequence';
 import { INTRO_ASSETS, INTRO_CONFIG } from '../core/intro.config';
-import { HERO_LINKS } from './hero-links';
+import { HERO_LINK_GROUPS, SOCIAL_LINKS } from './hero-links';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -19,9 +19,17 @@ export class Hero {
   protected readonly intro = inject(IntroSequence);
   protected readonly config = INTRO_CONFIG;
   protected readonly assets = INTRO_ASSETS;
-  protected readonly links = HERO_LINKS;
-
+  protected readonly linkGroups = HERO_LINK_GROUPS;
+  protected readonly socialLinks = SOCIAL_LINKS;
   private readonly logo = viewChild.required<ElementRef<HTMLElement>>('logo');
+  protected readonly socialOpen = signal(false);
+
+  /** Chiude la vignetta al click esterno */
+  protected closeSocialOutside(event: Event, container: HTMLElement): void {
+    if (!event.composedPath().includes(container)) {
+      this.socialOpen.set(false);
+    }
+  }
 
   /** Qualsiasi click o tasto di conferma avvia l'intro, ma solo durante l'attesa */
   onUserAction(): void {

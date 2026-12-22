@@ -5,13 +5,15 @@
   --town-song-fill: #6fd44a;
   --town-city-fill: #2e8b3a;
 
-  display: block;
+  display: flex;
+  align-items: center;
+  height: calc(100dvh - 10rem);
 }
 
 .province-map {
   display: block;
   width: 100%;
-  max-height: calc(100dvh - 10rem);
+  max-height: 100%;
 }
 
 .province-map__town {

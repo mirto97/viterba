@@ -31,6 +31,11 @@
   }
 }
 
+/* Nella home la navbar segue la larghezza della colonna hero */
+.app:has(> app-home) {
+  --navbar-width: var(--hero-column-width);
+}
+
 /* Reset globale */
 *,
 *::before,
@@ -43,9 +48,10 @@ body {
   margin: 0;
 }
 
-/* Blocca lo scroll finché l'intro o l'overlay del carosello sono attivi */
+/* Blocca lo scroll durante l'intro e gli overlay */
 html:has(.app--intro-active),
 html:has(.lightbox),
-html:has(.song-overlay) {
+html:has(.song-overlay),
+html:has(.contact-dialog[open]) {
   overflow: hidden;
 }
