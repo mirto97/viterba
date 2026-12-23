@@ -17,6 +17,6 @@ export const INTRO_CONFIG = {
 /** File dell'intro in public/; vanno tutti sulla stessa tela */
 export const INTRO_ASSETS = {
   firstFrame: 'logo-first-frame.png',
-  animation: 'logo-intro.gif',
+  animation: 'logo-intro-once.gif',
   finalFrame: 'logo-final.png',
 } as const;

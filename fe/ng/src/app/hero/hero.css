@@ -69,7 +69,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(3rem, 12dvh, 6rem);
+  gap: clamp(2rem, 8dvh, 4rem);
   margin-top: var(--hero-content-gap);
   text-align: center;
   transition-property: opacity, visibility;
@@ -260,5 +260,39 @@
 
   .social-popover__link {
     transition: none;
+  }
+}
+
+/* Spazio tra i pulsanti e il carosello su mobile */
+@media (max-width: 768px) {
+  :host {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Gruppo secondario */
+.hero__group:not(.hero__group--primary) {
+  gap: clamp(1rem, 2.5dvh, 1.5rem);
+}
+
+/* Distanza tra Social e Merch */
+.hero__group:not(.hero__group--primary) .hero__links {
+  column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+/* Distribuzione verticale desktop */
+@media (min-width: 769px) {
+  :host {
+    --hero-padding-top: clamp(4rem, 9dvh, 7rem);
+    --hero-content-gap: clamp(0.25rem, 16dvh - 7rem, 3rem);
+
+    padding-bottom: clamp(2.5rem, 8dvh, 6rem);
+  }
+
+  .hero__content {
+    flex: 1 0 auto;
+    justify-content: space-between;
+    width: 100%;
+    gap: clamp(2rem, 6dvh, 4rem);
   }
 }

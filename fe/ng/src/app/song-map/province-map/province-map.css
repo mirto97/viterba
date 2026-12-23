@@ -1,44 +1,68 @@
 :host {
-  /* Colori provvisori */
+  /* Colori della provincia */
   --town-fill: #262626;
   --town-stroke: #777;
   --town-song-fill: #6fd44a;
   --town-city-fill: #2e8b3a;
 
+  /* Superficie marina */
+  --sea-color: #081a21;
+
+  /* Spessori proporzionali alla mappa */
+  --town-border-width: 1.25;
+  --town-hover-width: 2.5;
+
+  position: fixed;
+  inset: 0;
   display: flex;
   align-items: center;
-  height: calc(100dvh - 10rem);
+  justify-content: center;
+  padding: 11dvh 4vw;
+  overflow: hidden;
+  background-color: var(--sea-color);
 }
 
+/* Superficie cartografica */
 .province-map {
   display: block;
   width: 100%;
-  max-height: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
+/* Contesto geografico */
+.province-map__background {
+  pointer-events: none;
+}
+
+/* Comuni della provincia */
 .province-map__town {
   fill: var(--town-fill);
   stroke: var(--town-stroke);
-  vector-effect: non-scaling-stroke;
+  stroke-width: var(--town-border-width);
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
+/* Comuni associati a un brano */
 .province-map__town--song {
   fill: var(--town-song-fill);
   cursor: pointer;
 }
 
+/* Accesso alla mappa cittadina */
 .province-map__town--city {
   fill: var(--town-city-fill);
   cursor: pointer;
 }
 
-.province-map__town[role='button']:hover,
-.province-map__town[role='button']:focus-visible {
-  outline: none;
-  stroke: #fff;
-  stroke-width: 2;
-}
-
 .province-map__town:focus {
   outline: none;
+}
+
+/* Evidenziazione dei comuni interattivi */
+.province-map__town[role='button']:hover,
+.province-map__town[role='button']:focus-visible {
+  stroke: #fff;
+  stroke-width: var(--town-hover-width);
 }

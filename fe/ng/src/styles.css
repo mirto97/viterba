@@ -1,7 +1,33 @@
+:root {
+  --color-bg-light: #fff;
+  --color-bg-dark: #000;
+  /* Larghezza della colonna hero, condivisa con la navbar */
+  --hero-column-width: 50%;
+  /* Font del progetto */
+  --font-text: 'Kalam', sans-serif;
+  --font-button: 'Knewave', sans-serif;
+}
+
 @font-face {
-  font-family: 'Chewy';
-  src: url('/fonts/Chewy-Regular.ttf') format('truetype');
+  font-family: 'Kalam';
+  src: url('/fonts/Kalam-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kalam';
+  src: url('/fonts/Kalam-Regular.ttf') format('truetype');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kalam';
+  src: url('/fonts/Kalam-Bold.ttf') format('truetype');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -14,15 +40,6 @@
   font-display: swap;
 }
 
-:root {
-  --color-bg-light: #fff;
-  --color-bg-dark: #000;
-  /* Larghezza della colonna hero, condivisa con la navbar */
-  --hero-column-width: 50%;
-  /* Font del progetto */
-  --font-text: 'Chewy', sans-serif;
-  --font-button: 'Knewave', sans-serif;
-}
 
 /* Mobile: l'hero occupa tutta la larghezza */
 @media (max-width: 768px) {

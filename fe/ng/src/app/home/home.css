@@ -9,10 +9,10 @@
   min-height: 100dvh;
 }
 
-/* Mobile: colonne impilate, hero a schermo intero e carosello sotto */
+/* Mobile: hero e carosello a tutta larghezza */
 @media (max-width: 768px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .layout__hero {

@@ -4,4 +4,5 @@
   min-height: 100dvh;
   padding: 1rem;
   color: inherit;
+  font-family: var(--font-text);
 }
