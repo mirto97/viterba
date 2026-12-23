@@ -4,6 +4,12 @@
   role="group"
   aria-label="Mappa della provincia di Viterbo"
 >
+  <!-- Contesto geografico non interattivo -->
+  <use
+    class="province-map__background"
+    href="province-context.svg#context"
+    aria-hidden="true"
+  />
   @for (town of towns; track town.name) {
     <path
       class="province-map__town"

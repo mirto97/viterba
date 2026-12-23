@@ -19,6 +19,7 @@ export class Navbar {
   protected readonly logoSrc = 'logo-mark.png';
   protected readonly isOpen = signal(false);
   protected readonly intro = inject(IntroSequence);
+  protected readonly contactEmail = 'info@viterba.it';
 
   protected toggle(): void {
     this.isOpen.update((isOpen) => !isOpen);

@@ -64,28 +64,51 @@
   transition-property: opacity;
 }
 
-/* Contenuti sotto il logo: nascosti durante l'intro, compaiono a logo arrivato */
+/* Contenuti sotto il logo */
 .hero__content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(2rem, 8dvh, 4rem);
   margin-top: var(--hero-content-gap);
   text-align: center;
   transition-property: opacity, visibility;
 }
 
-.hero__tagline {
-  max-width: 28ch;
-  margin: 0;
-  color: var(--hero-text-color);
+/* Gruppi di testo e pulsanti */
+.hero__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 6dvh, 3rem);
 }
 
+/* Testo secondario */
+.hero__tagline {
+  margin: 0;
+  color: var(--hero-text-color);
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  text-wrap: balance;
+}
+
+/* Testo principale */
+.hero__group--primary .hero__tagline {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.hero__tagline strong {
+  color: var(--hero-button-accent);
+  font-weight: 700;
+}
+
+/* Collegamenti */
 .hero__links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
+  column-gap: clamp(1rem, 5vw, 4.5rem);
+  row-gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -149,4 +172,127 @@
 .hero__prompt,
 .hero__tagline {
   font-family: var(--font-text);
+}
+
+/* Riferimento per il posizionamento della vignetta */
+.hero__social {
+  position: relative;
+  display: inline-block;
+}
+
+/* Vignetta dei profili social */
+.social-popover {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 1.25rem);
+  left: 50%;
+  translate: -50% 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+
+  width: max-content;
+  max-width: min(16rem, 45vw);
+  padding: 0.75rem;
+
+  background-color: #fff;
+  border: 2px solid #000;
+  border-radius: 12px 8px 14px 10px;
+  box-shadow: 3px 4px 0 #fff;
+
+  transform-origin: bottom center;
+  animation: social-popover-enter 200ms ease-out;
+}
+
+/* Punta della vignetta */
+.social-popover::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  background-color: #fff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Collegamenti social */
+.social-popover__link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  transition: scale 180ms ease-out;
+}
+
+.social-popover__link:hover,
+.social-popover__link:focus-visible {
+  scale: 1.15;
+}
+
+.social-popover__icon {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+@keyframes social-popover-enter {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-popover {
+    animation: none;
+  }
+
+  .social-popover__link {
+    transition: none;
+  }
+}
+
+/* Spazio tra i pulsanti e il carosello su mobile */
+@media (max-width: 768px) {
+  :host {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Gruppo secondario */
+.hero__group:not(.hero__group--primary) {
+  gap: clamp(1rem, 2.5dvh, 1.5rem);
+}
+
+/* Distanza tra Social e Merch */
+.hero__group:not(.hero__group--primary) .hero__links {
+  column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+/* Distribuzione verticale desktop */
+@media (min-width: 769px) {
+  :host {
+    --hero-padding-top: clamp(4rem, 9dvh, 7rem);
+    --hero-content-gap: clamp(0.25rem, 16dvh - 7rem, 3rem);
+
+    padding-bottom: clamp(2.5rem, 8dvh, 6rem);
+  }
+
+  .hero__content {
+    flex: 1 0 auto;
+    justify-content: space-between;
+    width: 100%;
+    gap: clamp(2rem, 6dvh, 4rem);
+  }
 }

@@ -14,7 +14,16 @@
     <ul class="navbar__links">
       @for (link of links; track link.label) {
         <li>
-            @if (link.kind === 'internal') {
+            @if (link.kind === 'contact') {
+              <button
+                type="button"
+                class="navbar__link"
+                aria-haspopup="dialog"
+                (click)="contactDialog.showModal()"
+              >
+                {{ link.label }}
+              </button>
+            } @else if (link.kind === 'internal') {
                 <a class="navbar__link" [routerLink]="link.route">{{ link.label }}</a>
             } @else {
                 <a class="navbar__link" [href]="link.url">{{ link.label }}</a>
@@ -24,3 +33,33 @@
     </ul>
   </div>
 </nav>
+
+<!-- Overlay contatti -->
+<dialog
+  #contactDialog
+  class="contact-dialog"
+  aria-labelledby="contact-title"
+  (click)="contactDialog.close()"
+>
+  <div class="contact-dialog__panel" (click)="$event.stopPropagation()">
+    <button
+      type="button"
+      class="contact-dialog__close"
+      aria-label="Chiudi"
+      (click)="contactDialog.close()"
+    >
+      ×
+    </button>
+
+    <h2 id="contact-title" class="contact-dialog__title">
+      Contatti
+    </h2>
+
+    <a
+      class="contact-dialog__email"
+      [href]="'mailto:' + contactEmail"
+    >
+      {{ contactEmail }}
+    </a>
+  </div>
+</dialog>

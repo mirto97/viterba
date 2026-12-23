@@ -46,28 +46,96 @@
   [class.hero__content--visible]="!intro.isActive()"
   [style.transition-duration.ms]="config.contentRevealDurationMs"
 >
-  <p class="hero__tagline">la prima e unica mappa musicale della Tuscia, segui il progetto:</p>
+  @for (group of linkGroups; track group.id) {
+    <div
+      class="hero__group"
+      [class.hero__group--primary]="group.id === 'primary'"
+    >
+      @if (group.id === 'primary') {
+        <p class="hero__tagline">
+          La prima e unica <strong>mappa musicale</strong> della <strong>Tuscia</strong>
+        </p>
+      } @else {
+        <p class="hero__tagline">Segui e supporta il progetto:</p>
+      }
 
-  <ul class="hero__links">
-    @for (link of links; track link.label) {
-      <li>
-        @if (link.disabled) {
-          <span
-            class="hero__link"
-            [class.hero__link--highlighted]="link.highlighted"
-            role="link"
-            aria-disabled="true"
-          >
-            {{ link.label }}
-          </span>
-        } @else if (link.kind === 'internal') {      
-          <a [class.hero__link--highlighted]="link.highlighted" class="hero__link" [routerLink]="link.route">{{ link.label }}</a>
-        } @else {
-          <a [class.hero__link--highlighted]="link.highlighted" class="hero__link" [href]="link.url" target="_blank" rel="noopener noreferrer">
-            {{ link.label }}
-          </a>
+      <ul class="hero__links">
+        @for (link of group.links; track link.label) {
+          <li>
+            @if (link.disabled) {
+              <span
+                class="hero__link"
+                [class.hero__link--highlighted]="link.highlighted"
+                role="link"
+                aria-disabled="true"
+              >
+                {{ link.label }}
+              </span>
+            } @else if (link.kind === 'social') {
+              <div
+                #socialContainer
+                class="hero__social"
+                (keydown.escape)="socialOpen.set(false); socialButton.focus()"
+              >
+                <button
+                  #socialButton
+                  type="button"
+                  class="hero__link"
+                  [attr.aria-expanded]="socialOpen()"
+                  (click)="socialOpen.set(!socialOpen())"
+                >
+                  {{ link.label }}
+                </button>
+
+                @if (socialOpen()) {
+                  <div
+                    class="social-popover"
+                    role="group"
+                    aria-label="Profili social"
+                    (document:click)="closeSocialOutside($event, socialContainer)"
+                    (document:focusin)="closeSocialOutside($event, socialContainer)"
+                  >
+                    @for (social of socialLinks; track social.url) {
+                      <a
+                        class="social-popover__link"
+                        [href]="social.url"
+                        [attr.aria-label]="social.label"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          class="social-popover__icon"
+                          [src]="social.icon"
+                          [alt]="social.label"
+                        />
+                      </a>
+                    }
+                  </div>
+                }
+              </div>
+            } @else if (link.kind === 'internal') {
+              <a
+                class="hero__link"
+                [class.hero__link--highlighted]="link.highlighted"
+                [routerLink]="link.route"
+              >
+                {{ link.label }}
+              </a>
+            } @else {
+              <a
+                class="hero__link"
+                [class.hero__link--highlighted]="link.highlighted"
+                [href]="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ link.label }}
+              </a>
+            }
+          </li>
         }
-      </li>
-    }
-  </ul>
+      </ul>
+    </div>
+  }
 </div>
+

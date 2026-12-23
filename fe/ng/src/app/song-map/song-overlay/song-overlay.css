@@ -27,6 +27,7 @@
   color: inherit;
   font-size: 1.75rem;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .song-overlay__link {
@@ -35,7 +36,7 @@
   border-radius: 999px;
   background-color: #fff;
   color: #000;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
